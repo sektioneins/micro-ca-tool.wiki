@@ -26,6 +26,9 @@ You have two options:
 * **Option 2:** No backup is needed, e.g. for SSH, VPN or Website-Login. If the hardware token happend to be unavailable, you can always regenerate a new key and reconfigure your servers. In this case, **keys may be generated on-card**.
 * **Option 3:** You may not trust the entropy gathering process when generating keys on-card. Please generate keys off-card in a secure environment and copy them onto the card later.
 
+
+## Move GPG key to card
+
 The `keytocard` command will move a secret key to the smart card.
 
 Note: It is a good idea to **create a backup** before proceeding and keep it in a safe place, e.g. offline and encrypted.
@@ -57,6 +60,57 @@ URL to retrieve public key: https://.../mykey.pub
 ```
 $ gpg --card-edit
 gpg> fetch
+...
+```
+
+## Generate key off-card and copy to card
+
+First, let's generate a new RSA public/private key pair: 
+```
+$ cd /crypto-volume
+$ ./micro-ca-tool ssl new-pair                                                                                              :(
+                 mmm    mm         mmmmmmm               ""#
+ m   m         m"   "   ##            #     mmm    mmm     #
+ #   #         #       #  #           #    #" "#  #" "#    #
+ #   #   """   #       #mm#   """     #    #   #  #   #    #
+ #mmm#m         "mmm" #    #          #    "#m#"  "#m#"    "mm
+ #
+ "               (C) 2015 SektionEins GmbH / Ben Fuhrmannek
+                 https://sektioneins.com/
+                 https://github.com/sektioneins/micro-ca-tool
+[#] Version: 0.1
+[?] Key file [usercert-8546.key]
+[?] Public key file [usercert-8546.pub]
+[?] RSA bits (e.g. 2048 or 4096) [4096]
+Generating RSA private key, 4096 bit long modulus
+...............................................................................................++
+.................................................................................................................................................................................................................................................................................................................................++
+e is 65537 (0x10001)
+writing RSA key
+```
+
+Note: It is perfectly fine to skip the previous step and use an existing private key from an X509 certificate or an SSH private key file, depending on your use case.
+
+Now, copy the private key to a card:
+```
+$ ./micro-ca-tool sc store-key
+                 mmm    mm         mmmmmmm               ""#
+ m   m         m"   "   ##            #     mmm    mmm     #
+ #   #         #       #  #           #    #" "#  #" "#    #
+ #   #   """   #       #mm#   """     #    #   #  #   #    #
+ #mmm#m         "mmm" #    #          #    "#m#"  "#m#"    "mm
+ #
+ "               (C) 2015 SektionEins GmbH / Ben Fuhrmannek
+                 https://sektioneins.com/
+                 https://github.com/sektioneins/micro-ca-tool
+[#] Version: 0.1
+[?] Key file (PEM) [] usercert-8546.key
+[#] Key IDs for Cryptostick/Nitrokey: 01=signature key, 02=encryption key, 03=authentication key
+[?] Key ID [03]
+[#] Auth IDs for Cryptostick/Nitrokey: 01=user signature pin, 02=user pin, 03=admin pin
+[?] Auth ID [03]
+[W] IF SET, THIS WILL OVERRIDE A PREVIOUS KEY WITH ID 03.
+[?] Please confirm operation [n] y
 ...
 ```
 
