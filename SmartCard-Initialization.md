@@ -23,7 +23,8 @@ Note: The "Make off-card backup of encryption key" option creates a backup file 
 
 You have two options:
 * **Option 1:** Key backup may come in handy, e.g. for email encryption, otherwise encrypted emails will be lost if the hardware token is unavailable/broken/lost. **Keys should be generated off-card** and copied onto the card later. Key material should be kept offline and stored securely on encrypted storage.
-* **Option 2:** No backup is needed, e.g. for SSH, VPN or Website-Login. If the hardware token happend to be unavailable, you can always regenerate a new key and reconfigure your servers. In this case, **keys should be generated on-card**.
+* **Option 2:** No backup is needed, e.g. for SSH, VPN or Website-Login. If the hardware token happend to be unavailable, you can always regenerate a new key and reconfigure your servers. In this case, **keys may be generated on-card**.
+* **Option 3:** You may not trust the entropy gathering process when generating keys on-card. Please generate keys off-card in a secure environment and copy them onto the card later.
 
 The `keytocard` command will move a secret key to the smart card.
 
